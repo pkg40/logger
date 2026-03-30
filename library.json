@@ -1,0 +1,62 @@
+{
+  "name": "logging",
+  "version": "1.1.0",
+  "description": "Unified logging control system for MotorController (ESP32/ESP8266); category bounds, truncation marker, safer asserts",
+  "keywords": ["logging", "debug", "trace", "embedded", "esp32", "esp8266"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pkg40/logger.git"
+  },
+  "authors": [
+    {
+      "name": "Peter K Green",
+      "email": "pkg40@yahoo.com",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/pkg40/logger",
+  "dependencies": {
+    "Arduino": ">=1.8.0"
+  },
+  "frameworks": ["arduino"],
+  "platforms": ["espressif32", "espressif8266"],
+  "build": {
+    "srcFilter": [
+      "+<*.cpp>",
+      "+<*.hpp>",
+      "+<*.h>",
+      "-<example_usage.cpp>",
+      "-<migration_example.cpp>",
+      "-<PKG_inputs_integration_example.cpp>",
+      "-<examples/>",
+      "-<test/>",
+      "-<documents/>"
+    ]
+  },
+  "examples": [
+    {
+      "name": "Basic Usage",
+      "base": "examples",
+      "files": ["basicUsage.cpp"]
+    },
+    {
+      "name": "Backward Compatibility",
+      "base": "examples", 
+      "files": ["backwardCompatibility.cpp"]
+    },
+    {
+      "name": "Migration Example",
+      "base": "examples",
+      "files": ["migrationExample.cpp"]
+    }
+  ],
+  "export": {
+    "include": [
+      "*.hpp",
+      "*.h",
+      "examples/*",
+      "documents/*"
+    ]
+  }
+}
