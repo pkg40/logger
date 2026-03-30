@@ -172,7 +172,7 @@ void setLogIncludeLocation(bool include);
     do { if (_isLogEnabled(LOG_LEVEL_ERROR, cat)) { \
         _logMessage(LOG_LEVEL_ERROR, cat, __FILE__, __LINE__, __FUNCTION__, fmt, ##__VA_ARGS__); \
     } } while(0)
-#define VLOG_ERROR(...) if(verboseFlag) LOG_ERROR(__VA_ARGS__)
+#define VLOG_ERROR(...) do { if (verboseFlag) LOG_ERROR(__VA_ARGS__); } while (0)
 
 // Expression version of LOG_ERROR for use in ternary operators
 #define LOG_ERROR_EXPR(cat, fmt, ...) \
@@ -183,26 +183,26 @@ void setLogIncludeLocation(bool include);
     do { if (_isLogEnabled(LOG_LEVEL_WARN, cat)) { \
         _logMessage(LOG_LEVEL_WARN, cat, __FILE__, __LINE__, __FUNCTION__, fmt, ##__VA_ARGS__); \
     } } while(0)
-#define VLOG_WARN(...) if(verboseFlag) LOG_WARN(__VA_ARGS__)
+#define VLOG_WARN(...) do { if (verboseFlag) LOG_WARN(__VA_ARGS__); } while (0)
 
 #define LOG_INFO(cat, fmt, ...) \
     do { if (_isLogEnabled(LOG_LEVEL_INFO, cat)) { \
         _logMessage(LOG_LEVEL_INFO, cat, __FILE__, __LINE__, __FUNCTION__, fmt, ##__VA_ARGS__); \
     } } while(0)
-#define VLOG_INFO(...) if(verboseFlag) LOG_INFO(__VA_ARGS__)
+#define VLOG_INFO(...) do { if (verboseFlag) LOG_INFO(__VA_ARGS__); } while (0)
 
 #define LOG_DEBUG(cat, fmt, ...) \
     do { if (_isLogEnabled(LOG_LEVEL_DEBUG, cat)) { \
         _logMessage(LOG_LEVEL_DEBUG, cat, __FILE__, __LINE__, __FUNCTION__, fmt, ##__VA_ARGS__); \
     } } while(0)
 
-#define VLOG_DEBUG(...) if(verboseFlag) LOG_DEBUG(__VA_ARGS__)
+#define VLOG_DEBUG(...) do { if (verboseFlag) LOG_DEBUG(__VA_ARGS__); } while (0)
 
 #define LOG_TRACE(cat, fmt, ...) \
     do { if (_isLogEnabled(LOG_LEVEL_TRACE, cat)) { \
         _logMessage(LOG_LEVEL_TRACE, cat, __FILE__, __LINE__, __FUNCTION__, fmt, ##__VA_ARGS__); \
     } } while(0)
-#define VLOG_TRACE(...) if(verboseFlag) LOG_TRACE(__VA_ARGS__)
+#define VLOG_TRACE(...) do { if (verboseFlag) LOG_TRACE(__VA_ARGS__); } while (0)
 
 // Legacy compatibility macros (renamed to avoid conflicts with existing TRACE system)
 #define LOG_TRACE_ENTRY() LOG_TRACE(LOG_CAT_SYSTEM, "Function entry")

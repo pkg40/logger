@@ -1,6 +1,6 @@
 {
   "name": "logging",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Unified logging control system for MotorController (ESP32/ESP8266); category bounds, truncation marker, safer asserts",
   "keywords": ["logging", "debug", "trace", "embedded", "esp32", "esp8266"],
   "repository": {
@@ -16,9 +16,7 @@
   ],
   "license": "MIT",
   "homepage": "https://github.com/pkg40/logger",
-  "dependencies": {
-    "Arduino": ">=1.8.0"
-  },
+  "dependencies": {},
   "frameworks": ["arduino"],
   "platforms": ["espressif32", "espressif8266"],
   "build": {
